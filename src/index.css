@@ -1,0 +1,76 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  --glass-blur: 16px;
+  --glass-blur-sm: 10px;
+  --glass-saturate: 130%;
+  --glass-bg: rgba(20, 25, 33, 0.45);
+  --glass-bg-card: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --glass-border-soft: rgba(255, 255, 255, 0.07);
+  --glass-radius: 20px;
+  --glass-radius-sm: 12px;
+  --glass-shadow:
+    0 30px 70px rgba(0,0,0,0.55),
+    0 10px 24px rgba(0,0,0,0.35),
+    0 2px 6px rgba(0,0,0,0.22);
+  --glass-inner:
+    inset 0 1px 0 rgba(255,255,255,0.45),
+    inset 1px 0 0 rgba(255,255,255,0.12),
+    inset -1px 0 0 rgba(255,255,255,0.12),
+    inset 0 -1px 0 rgba(0,0,0,0.18);
+  --glass-sheen: linear-gradient(160deg,rgba(255,255,255,0.10) 0%,rgba(255,255,255,0.03) 30%,transparent 60%,rgba(0,0,0,0.04) 100%);
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --text: rgba(255,255,255,0.92);
+  --text-sub: rgba(255,255,255,0.50);
+  --bg: #0d1117;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  height: 100dvh;
+  width: 100vw;
+}
+
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border-radius: var(--glass-radius);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+  isolation: isolate;
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--glass-sheen);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border-soft);
+  border-radius: var(--glass-radius-sm);
+  padding: 14px 16px;
+  position: relative;
+}
+
+.leaflet-container { background: #0d1117; }
+.leaflet-control-zoom a { background: var(--glass-bg) !important; color: var(--text) !important; border-color: var(--glass-border) !important; backdrop-filter: blur(8px); }
+.leaflet-control-attribution { display: none; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
