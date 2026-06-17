@@ -17,8 +17,9 @@ export default function GradientHalo({ onDone }) {
 
   useEffect(() => {
     const timer = setTimeout(() => setVisible(false), 3200);
-    return () => clearTimeout(timer);
-  }, []);
+    const doneTimer = setTimeout(() => onDone?.(), 3200 + 900 + 100);
+    return () => { clearTimeout(timer); clearTimeout(doneTimer); };
+  }, [onDone]);
 
   useEffect(() => {
     if (!canUseWebGL()) { onDone?.(); return; }

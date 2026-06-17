@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import GradientHalo from "./components/GradientHalo";
+import CursorGlow from "./components/CursorGlow";
 import MapView from "./components/MapView";
 import DistrictReport from "./components/DistrictReport";
 import LocationFinder from "./components/LocationFinder";
@@ -20,6 +21,7 @@ export default function App() {
   const [mode, setMode] = useState("report");
   const [selectedDong, setSelectedDong] = useState(null);
   const [scores, setScores] = useState(null);
+  const [selectedHour, setSelectedHour] = useState(null);
 
   useEffect(() => {
     fetch("/data/gangnam_summary.json")
@@ -39,6 +41,7 @@ export default function App() {
 
   return (
     <>
+      <CursorGlow />
       <GradientHalo onDone={() => setReady(true)} />
 
       <AnimatePresence>
@@ -57,6 +60,7 @@ export default function App() {
                 onSelectDong={handleSelectDong}
                 mode={mode}
                 scores={scores}
+                selectedHour={selectedHour}
               />
             </div>
 
@@ -69,25 +73,11 @@ export default function App() {
               border: "1px solid rgba(255,255,255,0.1)",
             }}>
               <div style={{ fontSize: 10, color: "rgba(255,255,255,0.38)", letterSpacing: "0.18em", marginBottom: 3 }}>
-                GANGNAM MOBILITY
+                DATA SAFARI
               </div>
               <div style={{ fontSize: 16, fontWeight: 700, letterSpacing: "-0.01em" }}>
                 강남구 생활이동 분석
               </div>
-            </div>
-
-            {/* HINT — bottom left */}
-            <div style={{
-              position: "absolute", bottom: 24, left: 20, zIndex: 20,
-              padding: "7px 13px", borderRadius: 10,
-              background: "rgba(13,17,23,0.6)",
-              backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255,255,255,0.07)",
-              fontSize: 10, color: "rgba(255,255,255,0.45)",
-            }}>
-              {mode === "report"    && "행정동 클릭 → 상권 리포트"}
-              {mode === "location"  && "밝을수록 조건 적합도 높음"}
-              {mode === "simulator" && "행정동 클릭 → 개발 영향 예측"}
             </div>
 
             {/* PANEL — floating right */}
@@ -121,7 +111,7 @@ export default function App() {
                         border: "none", cursor: "pointer",
                         background: mode === m.key ? "rgba(255,255,255,0.11)" : "transparent",
                         color: mode === m.key ? "var(--text)" : "var(--text-sub)",
-                        fontSize: 11, fontWeight: mode === m.key ? 600 : 400,
+                        fontSize: 14, fontWeight: mode === m.key ? 600 : 400,
                         transition: "all 0.2s", fontFamily: "inherit",
                       }}
                     >
@@ -146,7 +136,7 @@ export default function App() {
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.35, ease: EASE }}
                   >
-                    {mode === "report" && <DistrictReport dong={selectedDong} dongs={dongs} />}
+                    {mode === "report" && <DistrictReport dong={selectedDong} dongs={dongs} selectedHour={selectedHour} />}
                     {mode === "location" && (
                       <LocationFinder dongs={dongs} onScores={setScores} onSelectDong={handleSelectDong} />
                     )}
